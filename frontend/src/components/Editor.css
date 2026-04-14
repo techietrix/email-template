@@ -1,0 +1,207 @@
+/* ============================================
+   Editor Styles
+   ============================================ */
+
+.editor-page {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-primary);
+}
+
+/* Top Bar */
+.editor-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 20px;
+  background: var(--bg-secondary);
+  border-bottom: 1px solid var(--border);
+  min-height: 52px;
+  z-index: 10;
+}
+
+.topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+}
+
+.topbar-back {
+  padding: 6px 14px;
+  background: var(--bg-card);
+  color: var(--text-secondary);
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  font-weight: 500;
+  transition: var(--transition);
+}
+
+.topbar-back:hover {
+  background: var(--bg-card-hover);
+  color: var(--text-primary);
+}
+
+.topbar-divider {
+  width: 1px;
+  height: 24px;
+  background: var(--border);
+}
+
+.topbar-title-input {
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  font-size: 15px;
+  font-weight: 500;
+  padding: 6px 10px;
+  flex: 1;
+  max-width: 400px;
+  transition: var(--transition);
+}
+
+.topbar-title-input:hover {
+  border-color: var(--border);
+}
+
+.topbar-title-input:focus {
+  outline: none;
+  border-color: var(--accent);
+  background: var(--bg-card);
+}
+
+.topbar-title-input::placeholder {
+  color: var(--text-muted);
+}
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.save-message {
+  font-size: 13px;
+  font-weight: 500;
+  animation: fadeIn 0.3s ease;
+}
+
+.topbar-save {
+  padding: 8px 20px;
+  background: linear-gradient(135deg, var(--accent), #8b5cf6);
+  color: white;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  font-weight: 600;
+  transition: var(--transition);
+}
+
+.topbar-save:hover:not(:disabled) {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+.topbar-save:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Editor Container */
+.editor-container {
+  flex: 1;
+  overflow: hidden;
+}
+
+/* ============================================
+   GrapesJS Theme Overrides (dark theme)
+   ============================================ */
+
+/* Main panels */
+.gjs-one-bg {
+  background-color: var(--bg-secondary) !important;
+}
+
+.gjs-two-color {
+  color: var(--text-secondary) !important;
+}
+
+.gjs-three-bg {
+  background-color: var(--bg-card) !important;
+}
+
+.gjs-four-color,
+.gjs-four-color-h:hover {
+  color: var(--accent-hover) !important;
+}
+
+/* Toolbar */
+.gjs-pn-panel {
+  background-color: var(--bg-secondary) !important;
+  border-color: var(--border) !important;
+}
+
+.gjs-pn-btn {
+  color: var(--text-secondary) !important;
+}
+
+.gjs-pn-btn:hover {
+  color: var(--text-primary) !important;
+}
+
+.gjs-pn-btn.gjs-pn-active {
+  color: var(--accent-hover) !important;
+  box-shadow: 0 2px 0 var(--accent) !important;
+}
+
+/* Blocks */
+.gjs-block {
+  background-color: var(--bg-card) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 6px !important;
+  color: var(--text-secondary) !important;
+  transition: var(--transition) !important;
+}
+
+.gjs-block:hover {
+  background-color: var(--bg-card-hover) !important;
+  border-color: var(--accent) !important;
+  color: var(--text-primary) !important;
+}
+
+/* Layer manager */
+.gjs-layers {
+  background-color: var(--bg-secondary) !important;
+}
+
+/* Style manager */
+.gjs-sm-sector-title {
+  background-color: var(--bg-card) !important;
+  border-color: var(--border) !important;
+  color: var(--text-secondary) !important;
+}
+
+/* Trait manager */
+.gjs-trt-trait {
+  border-color: var(--border) !important;
+}
+
+/* Canvas frame */
+.gjs-cv-canvas {
+  background-color: #2d2d2d !important;
+}
+
+/* RTE variables select */
+.gjs-rte-vars-select {
+  background: var(--bg-card) !important;
+  color: var(--text-primary) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 4px !important;
+  cursor: pointer;
+}
+
+.gjs-rte-vars-select option {
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+}
