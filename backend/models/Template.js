@@ -15,6 +15,10 @@ const templateSchema = new mongoose.Schema(
       type: String,
       default: "",
     },
+    email_ready_html: {
+      type: String,
+      default: "",
+    },
     required_variables: {
       type: [String],
       default: [],

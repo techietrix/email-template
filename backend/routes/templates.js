@@ -1,7 +1,23 @@
 const express = require("express");
+const juice = require("juice");
 const Template = require("../models/Template");
 
 const router = express.Router();
+
+/**
+ * Combine HTML + CSS and inline all styles for email compatibility.
+ * Returns HTML with all CSS applied as inline style attributes.
+ */
+function inlineCSS(html, css) {
+  if (!css) return html;
+  const combined = `<style>${css}</style>${html}`;
+  return juice(combined, {
+    removeStyleTags: true,
+    preserveMediaQueries: true,
+    preserveFontFaces: true,
+    preserveImportant: true,
+  });
+}
 
 /**
  * GET /api/templates
@@ -40,7 +56,7 @@ router.get("/:id", async (req, res) => {
 /**
  * POST /api/templates
  * Save a new template.
- * Body: { title, html_content, required_variables }
+ * Body: { title, html_content, css_content, required_variables }
  */
 router.post("/", async (req, res) => {
   try {
@@ -52,10 +68,14 @@ router.post("/", async (req, res) => {
         .json({ error: "title and html_content are required" });
     }
 
+    // Generate email-ready HTML with all CSS inlined
+    const email_ready_html = inlineCSS(html_content, css_content);
+
     const template = await Template.create({
       title,
       html_content,
       css_content: css_content || "",
+      email_ready_html,
       required_variables: required_variables || [],
     });
 
@@ -74,9 +94,12 @@ router.put("/:id", async (req, res) => {
   try {
     const { title, html_content, css_content, required_variables } = req.body;
 
+    // Generate email-ready HTML with all CSS inlined
+    const email_ready_html = inlineCSS(html_content, css_content);
+
     const template = await Template.findByIdAndUpdate(
       req.params.id,
-      { title, html_content, css_content, required_variables },
+      { title, html_content, css_content, email_ready_html, required_variables },
       { new: true, runValidators: true }
     );
 

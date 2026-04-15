@@ -39,7 +39,7 @@ router.post("/", async (req, res) => {
     console.log(`🤖 Generating template with OpenAI for: "${prompt}"`);
 
     const completion = await openai.chat.completions.create({
-      model: "gpt-4.1-mini",
+      model: "gpt-5.4",
       messages: [
         { role: "system", content: SYSTEM_PROMPT },
         {
@@ -48,7 +48,7 @@ router.post("/", async (req, res) => {
         },
       ],
       temperature: 0.7,
-      max_tokens: 4096,
+      max_completion_tokens: 40960,
     });
 
     let html = completion.choices[0]?.message?.content || "";
